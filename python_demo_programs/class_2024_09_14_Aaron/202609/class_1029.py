@@ -7,7 +7,6 @@ For example: 12 + 3 = Results can be negative or decimal
 '''
 import pygame
 
-
 def calculate(first, second, operator):
     if operator == '+':
         return first + second
@@ -51,7 +50,9 @@ for row in range(4):
 display = '0'
 first_number = None
 operator = ''
+second_number = None
 new_number = True
+result = None
 
 running = True
 while running:
@@ -74,12 +75,49 @@ while running:
 
         # update the calculator's state
         if pressed.isdigit():
-            if new_number or display == '0':
-                display = pressed
-                new_number = False
-            elif len(display) < 12:
-                display += pressed
+            if operator == '':
+                if first_number is None:
+                    first_number = pressed
+                else:
+                    first_number += pressed
+            else:
+                if second_number is None:
+                    second_number = pressed
+                else:
+                    second_number += pressed
+        elif pressed == 'C':
+            display = ''
+            first_number = None
+            operator = ''
+            second_number = None
+        elif pressed in ('+', '-', '*', '/'):
+            if display != 'Error' and operator == '' and first_number:
+                operator = pressed
+        elif pressed == '=' and operator != '':
+            result = calculate(float(first_number), float(second_number), operator)
+            first_number = None
+            operator = ''
+            second_number = None
 
+    screen.fill(background)
+    title = small_font.render("My Calculator", True, white)
+    screen.blit(title, (20, 15))
+    pygame.draw.rect(screen, (235, 240, 245), (20, 45, 320, 90))
+
+    if first_number:
+        display = str(first_number)
+    if operator != '':
+        display += operator
+    if second_number:
+        display += str(second_number)
+
+    text = small_font.render(display, True, number_color)
+    screen.blit(text, (30, 53))
+    if result:
+        text = font.render(str(result), True, background)
+    else:
+        text = font.render(display, True, background)
+    screen.blit(text, text.get_rect(midright=(330, 104)))
 
     for label, rect in buttons:
         color = number_color
@@ -91,6 +129,8 @@ while running:
         text = font.render(label, True, white)
         screen.blit(text, text.get_rect(center=rect.center))
 
+    hint = small_font.render('Enter = result Esc = clear', True, white)
+    screen.blit(hint, (20, 466))
     pygame.display.flip()
     clock.tick(60)
 
