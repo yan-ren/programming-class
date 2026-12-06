@@ -14,6 +14,7 @@
 #
 # print(balance_costs([8, 2, 6, 5, 13], 2))
 
+# 2023 S2
 n = int(input())
 heights = list(map(int, input().split()))
 
@@ -42,4 +43,4 @@ for center in range(1, n - 1):
 for left_center in range(n - 1):
     expend(heights, left_center, left_center + 1, best)
 
-print(* best[1:])
+print(*best[1:])
