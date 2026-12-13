@@ -46,6 +46,8 @@ import turtle
 #     i += 2
 #
 # turtle.done()
+import random
+import time
 
 screen_size = 800
 wn = turtle.Screen()
@@ -64,3 +66,28 @@ turtle.onkeypress(lambda: snake.setheading(180), "Left")
 turtle.onkeypress(lambda: snake.setheading(0), "Right")
 turtle.listen()
 
+food = turtle.Turtle()
+food.penup()
+food.speed(0)
+food.color('green')
+food.shape("circle")
+food.goto(random.randint(-screen_size // 4, screen_size // 4), random.randint(-screen_size // 4, screen_size // 4))
+
+while True:
+    snake.forward(5)
+    snake.stamp()
+    snake.clearstamps(1)
+
+    if snake.distance(food) < 20:
+        food.goto(random.randint(-screen_size // 4, screen_size // 4), random.randint(-screen_size // 4, screen_size // 4))
+        snake.color(random.choice(["red", "green", "blue"]))
+        snake.stamp()
+        snake.stamp()
+
+    if snake.xcor() > screen_size // 2 or snake.xcor() < -screen_size // 2:
+        exit()
+
+    if snake.ycor() > screen_size // 2 or snake.ycor() < -screen_size // 2:
+        exit()
+
+    time.sleep(0.01)
